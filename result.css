@@ -1,0 +1,520 @@
+/* ==================== 1. 极致玄学暗黑极光背景 ==================== */
+:root {
+    --gold: #dfb76c;
+    --gold-flash: #fff4d6;
+    --neon-blue: #4facfe;
+    --card-bg: rgba(13, 20, 35, 0.7);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: #030508;
+    color: #e0e8f5;
+    font-family: -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+.aurora-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;
+    background: radial-gradient(circle at 50% -20%, #152542 0%, #030508 100%);
+}
+/* 极光流云动效 */
+.nebula-cloud {
+    position: absolute;
+    width: 200%; height: 200%; top: -50%; left: -50%;
+    background: conic-gradient(from 0deg, transparent, rgba(79, 172, 254, 0.08), transparent, rgba(223, 183, 108, 0.08), transparent);
+    animation: auroraSpin 30s linear infinite;
+}
+@keyframes auroraSpin { 100% { transform: rotate(360deg); } }
+
+/* 粒子层 */
+.matrix-particles {
+    position: absolute; width: 100%; height: 100%; opacity: 0.4;
+}
+
+/* ==================== 2. 自适应容器与磨砂玻璃卡片 ==================== */
+.result-container {
+    width: 100%; max-width: 480px; margin: 0 auto; padding: 20px 16px;
+    display: flex; flex-direction: column; gap: 24px;
+}
+
+.glass-card {
+    position: relative; background: var(--card-bg);
+    border: 1px solid rgba(223, 183, 108, 0.25); border-radius: 20px;
+    padding: 24px 20px; backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 15px rgba(223,183,108,0.05);
+    overflow: hidden;
+    transform: translateY(30px); opacity: 0;
+    animation: cardEntrance 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes cardEntrance { to { transform: translateY(0); opacity: 1; } }
+
+/* 卡片边缘不断巡航的幽灵流光 */
+.card-glow::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(223,183,108,0.15) 0%, transparent 60%);
+    animation: floatingGlow 6s ease-in-out infinite alternate;
+}
+@keyframes floatingGlow {
+    0% { transform: translate(-10%, -10%); }
+    100% { transform: translate(10%, 10%); }
+}
+
+.section-title {
+    font-size: 1.25rem; color: var(--gold); letter-spacing: 2px;
+    margin-bottom: 20px; border-left: 3px solid var(--gold); padding-left: 10px;
+    text-shadow: 0 0 8px rgba(223,183,108,0.4);
+}
+
+/* ==================== 3. 顶部与悬浮气泡动效 ==================== */
+.result-header { text-align: center; position: relative; padding: 20px 0; }
+.report-title {
+    font-size: 2.4rem; font-weight: 900; background: linear-gradient(180deg, #fff, var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 6px; text-shadow: 0 0 20px rgba(223,183,108,0.3);
+}
+.user-badge {
+    display: inline-block; margin-top: 10px; padding: 4px 16px;
+    background: rgba(223,183,108,0.15); border: 1px solid var(--gold);
+    border-radius: 20px; font-size: 0.9rem; color: var(--gold-flash);
+}
+
+/*!* 轨道悬浮标签动画 *!*/
+/*.tag-cloud-wrapper {*/
+/*    height: 60px; position: relative; width: 100%; display: flex; justify-content: space-around;*/
+/*}*/
+/*.orbit-tag {*/
+/*    background: rgba(79, 172, 254, 0.1); border: 1px solid rgba(79, 172, 254, 0.4);*/
+/*    padding: 6px 14px; border-radius: 30px; font-size: 0.8rem; color: #a4daff;*/
+/*    animation: waveFloat 3s ease-in-out infinite alternate;*/
+/*    animation-delay: var(--d);*/
+/*}*/
+/*@keyframes waveFloat {*/
+/*    0% { transform: translateY(0) scale(1); box-shadow: 0 0 5px rgba(79,172,254,0.1); }*/
+/*    100% { transform: translateY(var(--y)) scale(1.05); box-shadow: 0 0 15px rgba(79,172,254,0.4); }*/
+/*}*/
+
+/* ==================== 现代主义三维星轨空间 ==================== */
+.tag-cloud-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px; /* 拓宽纵深空间 */
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 赋予父级强烈的 3D 景深透视感 */
+    perspective: 1000px;
+    overflow: visible;
+}
+
+.cosmic-orbit-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    /* 让整个星盘呈现代主义的微微倾斜视角，打破纯平面死板感 */
+    transform: rotateX(65deg) rotateY(-10deg);
+}
+
+/* 星轨公转图层基类 */
+.orbit-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* ---------------- 三层物理交错星轨公转动画 ---------------- */
+.layer-inner {
+    animation: cosmicOrbitClockwise 12s linear infinite;
+}
+.layer-middle {
+    /* 逆时针交错公转，且倾斜角度不同，造成天体力学冲突美感 */
+    transform: rotateZ(25deg);
+    animation: cosmicOrbitCounter 18s linear infinite;
+}
+.layer-outer {
+    transform: rotateZ(-15deg);
+    animation: cosmicOrbitClockwise 28s linear infinite;
+}
+
+@keyframes cosmicOrbitClockwise {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(360deg); }
+}
+@keyframes cosmicOrbitCounter {
+    0% { transform: rotateZ(360deg); }
+    100% { transform: rotateZ(0deg); }
+}
+
+/* ---------------- 现代主义数字命理胶囊标签 ---------------- */
+.orbit-tag-modern {
+    position: absolute;
+    top: 50%; left: 50%;
+    /* 利用 CSS 变量和极坐标转换，将标签完美打散在圆周轨道上 */
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%)
+               rotateZ(var(--angle))
+               translateX(calc(65px + (100% * 0.15))) /* 根据层级和间距自动微调半径 */
+               rotateZ(calc(-1 * var(--angle)))
+               rotateY(10deg) rotateX(-65deg); /* 这一行是核心：让标签面朝屏幕观众，不随轨道倾斜变扁 */
+
+    /* 现代主义高奢质感：半透明超薄玻璃态 */
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(223, 183, 108, 0.3);
+    padding: 6px 14px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+
+    /* 引入现代自适应呼吸动效 */
+    animation: tagQuantumPulse 3s ease-in-out infinite alternate;
+    animation-delay: calc(var(--angle) * -0.01s);
+}
+
+/* 现代主义霓虹流光边框特效 */
+.orbit-tag-modern::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, transparent, rgba(223, 183, 108, 0.6), transparent, rgba(79, 172, 254, 0.6), transparent);
+    z-index: -1;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+/* 符号与文字样式分层 */
+.tag-symbol {
+    font-size: 0.95rem;
+    color: var(--gold);
+    text-shadow: 0 0 8px var(--gold);
+    animation: symbolSpin 4s linear infinite;
+}
+.tag-text {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #f0f4f8;
+    background: linear-gradient(180deg, #ffffff 40%, #c2d1e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---------------- 极致完美的微观动效 ---------------- */
+/* 标签的量子态自我收缩呼吸（让 3D 环绕带有远近忽明忽暗的逼真质感） */
+@keyframes tagQuantumPulse {
+    0% {
+        border-color: rgba(223, 183, 108, 0.25);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        filter: brightness(0.9);
+    }
+    100% {
+        border-color: rgba(79, 172, 254, 0.6);
+        box-shadow: 0 0 16px rgba(79, 172, 254, 0.25), inset 0 0 8px rgba(79, 172, 254, 0.1);
+        filter: brightness(1.15);
+    }
+}
+
+/* 先天符号自我慢速旋转 */
+@keyframes symbolSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 针对不同轨道的纵深半径优化 */
+.layer-inner .orbit-tag-modern {
+    transform: translate(-50%, -50%) rotateZ(var(--angle)) translateX(55px) rotateZ(calc(-1 * var(--angle))) rotateY(10deg) rotateX(-65deg);
+}
+.layer-outer .orbit-tag-modern {
+    transform: translate(-50%, -50%) rotateZ(var(--angle)) translateX(115px) rotateZ(calc(-1 * var(--angle))) rotateY(10deg) rotateX(-65deg);
+    background: rgba(255, 255, 255, 0.01);
+    opacity: 0.6; /* 远景做虚化变暗处理 */
+}
+
+
+
+
+
+
+/* ==================== 电影级 3D 数字星盘系统 ==================== */
+.diagram-viewport {
+    perspective: 1200px; /* 增强透视纵深感 */
+    width: 100%;
+    height: 280px; /* 拓宽高度，给 3D 预留旋转空间 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+/* 核心 3D 控制矩阵 */
+.diagram-3d-wrapper {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    transform-style: preserve-3d;
+    /* 现代主义黄金初始视角：微倾斜加持续公转 */
+    transform: rotateX(55deg) rotateY(-15deg) rotateZ(0deg);
+    animation: planetaryOrbit 25s linear infinite;
+}
+
+/* 整个星盘在空间中的宏观公转 */
+@keyframes planetaryOrbit {
+    0% { transform: rotateX(55deg) rotateY(-15deg) rotateZ(0deg); }
+    100% { transform: rotateX(55deg) rotateY(-15deg) rotateZ(360deg); }
+}
+
+/* ---------------- 1. 底部量子星网层 (Z: -40px) ---------------- */
+.cosmic-grid-layer {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background-image:
+        radial-gradient(circle, transparent 30%, rgba(79, 172, 254, 0.05) 70%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 15px 15px, 15px 15px;
+    border: 1px dashed rgba(79, 172, 254, 0.15);
+    transform: translateZ(-40px); /* 沉入底层 */
+    animation: gridPulse 4s ease-in-out infinite alternate;
+}
+@keyframes gridPulse {
+    0% { opacity: 0.3; transform: translateZ(-40px) scale(0.95); }
+    100% { opacity: 0.7; transform: translateZ(-40px) scale(1.05); }
+}
+
+/* ---------------- 2. 中部星座线稿层 (Z: 0px) ---------------- */
+.cosmic-constellation-layer {
+    position: absolute;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(0px);
+}
+.constellation-svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 8px rgba(79, 172, 254, 0.5));
+}
+/* 星座连线流光动画 */
+.constellation-line {
+    fill: none;
+    stroke: rgba(164, 218, 255, 0.6);
+    stroke-width: 1.5;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    animation: lineDraw 4s ease-in-out infinite alternate;
+}
+.delayed-line {
+    stroke: rgba(223, 183, 108, 0.5);
+    animation-delay: 2s;
+}
+@keyframes lineDraw {
+    100% { stroke-dashoffset: 0; }
+}
+/* 霓虹轨道环 */
+.neon-orbit-ring {
+    fill: none;
+    stroke: rgba(223, 183, 108, 0.2);
+    stroke-width: 1;
+}
+.dash-ring {
+    stroke: rgba(79, 172, 254, 0.4);
+    stroke-dasharray: 6 4;
+    animation: spinClockwise 12s linear infinite;
+    transform-origin: 100px 100px;
+}
+@keyframes spinClockwise { 100% { transform: rotate(360deg); } }
+
+/* ---------------- 3. 前景数字星核与量子点 (Z: 40px) ---------------- */
+.cosmic-nodes-layer {
+    position: absolute;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(40px); /* 悬浮在最上方，形成强烈视差 */
+}
+
+/* 中央全息星核 */
+.core-hologram {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) translateZ(10px);
+    width: 24px; height: 24px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #fff, 0 0 40px var(--gold);
+}
+.holo-pulse {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid rgba(223, 183, 108, 0.6);
+    animation: holoWave 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+@keyframes holoWave {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3.5); opacity: 0; }
+}
+
+/* 空间立体散射的量子星点 */
+.quantum-star {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    /* 使用 CSS 变量精准控制每一颗星在 3D 空间里的 X, Y, Z 轴偏移 */
+    transform: translate(-50%, -50%)
+               translate3d(var(--tx), var(--ty), var(--tz));
+    animation: starBreathe 2s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+.star-white {
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+}
+.star-black {
+    background: #0b111e;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+/* 核心四象大主星 */
+.star-major {
+    width: 12px; height: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 100%);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+/* 雷达扩散圈 */
+.star-glow-radar {
+    position: absolute; width: 100%; height: 100%; border-radius: 50%;
+    border: 1px solid var(--neon-blue);
+    animation: holoWave 2.5s infinite linear;
+    animation-delay: var(--delay);
+}
+/* 现代主义悬浮文字标签（永不倾斜，永远面向观众） */
+.star-name {
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translate(-50%, 0) rotateZ(calc(-1 * var(--global-rotation, 0deg))) rotateX(-55deg);
+    /* 这里的数学技巧让文字在星盘公转时，始终保持正对屏幕不颠倒 */
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #a4daff;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    background: rgba(3, 5, 8, 0.6);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+@keyframes starBreathe {
+    0% { filter: brightness(0.7) scale(0.9); }
+    100% { filter: brightness(1.3) scale(1.1); }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==================== 4. 八字数据矩阵大盘 ==================== */
+.bazi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;
+}
+.bazi-box {
+    background: rgba(10, 15, 28, 0.8); border: 1px solid rgba(223,183,108,0.15);
+    border-radius: 10px; padding: 12px 4px; text-align: center;
+}
+.bazi-title { display: block; font-size: 0.75rem; color: #8fa0b5; margin-bottom: 6px; }
+.word { font-size: 1.25rem; font-weight: bold; display: block; }
+.gold { color: var(--gold); text-shadow: 0 0 5px rgba(223,183,108,0.5); }
+.sub { font-size: 0.65rem; color: #6b7c96; display: block; margin-top: 4px; }
+
+.data-list { display: flex; flex-direction: column; gap: 12px; }
+.data-item {
+    display: flex; justify-content: space-between; font-size: 0.88rem;
+    padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08);
+}
+.data-item span:first-child { color: #8fa0b5; }
+
+/* ==================== 5. 核心震撼：河图洛书3D图阵 ==================== */
+.hetu-luoshu-section { display: flex; flex-direction: column; align-items: center; }
+.toggle-tabs {
+    display: flex; background: rgba(0,0,0,0.4); border-radius: 30px; padding: 4px; margin-bottom: 20px;
+}
+.tab-btn {
+    border: none; background: transparent; color: #8fa0b5; padding: 6px 18px;
+    border-radius: 20px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s;
+}
+.tab-btn.active { background: var(--gold); color: #231402; font-weight: bold; }
+
+/* 3D 视口：赋予法阵悬浮在纸面上的立体感 */
+.diagram-viewport {
+    perspective: 800px; width: 100%; display: flex; justify-content: center; margin-bottom: 20px;
+}
+.diagram-3d-wrapper {
+    width: 200px; height: 200px;
+    transform: rotateX(25deg) rotateY(-10deg);
+    transform-style: preserve-3d;
+    animation: spaceFloat 4s ease-in-out infinite alternate;
+}
+@keyframes spaceFloat {
+    0% { transform: rotateX(20deg) rotateY(-5deg) translateY(0); }
+    100% { transform: rotateX(30deg) rotateY(-15deg) translateY(-8px); }
+}
+
+/* SVG矢量流光环 */
+.mystic-svg { width: 100%; height: 100%; }
+.svg-ring-slow { fill: none; stroke: rgba(223, 183, 108, 0.2); stroke-width: 1.5; transform-origin: 100px 100px; animation: auroraSpin 25s linear infinite; }
+.svg-ring-fast { fill: none; stroke: var(--gold); stroke-width: 1; transform-origin: 100px 100px; animation: rotateClockwise 8s linear infinite; }
+@keyframes rotateClockwise { 100% { transform: rotate(360deg); } }
+
+/* 中心圆点核心呼吸 */
+.pulse-dot { animation: dotBreathe 2s infinite ease-in-out alternate; transform-origin: 100px 100px; }
+@keyframes dotBreathe { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.3); opacity: 1; filter: drop-shadow(0 0 5px var(--gold)); } }
+
+.story-box { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 14px; width: 100%; }
+.story-subtitle { color: var(--gold-flash); font-size: 0.95rem; margin-bottom: 6px; text-align: center;}
+.story-text { font-size: 0.8rem; color: #a4b3c6; line-height: 1.6; text-align: justify; }
+
+/* ==================== 6. 详批大文本与流光提交按钮 ==================== */
+.analysis-block { margin-bottom: 18px; }
+.analysis-block h3 { font-size: 1rem; color: var(--gold); margin-bottom: 8px; }
+.analysis-block p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; text-align: justify; }
+
+.btn-share {
+    position: relative; width: 100%; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border: 1px solid var(--neon-blue); border-radius: 12px; padding: 16px; cursor: pointer; overflow: hidden;
+    box-shadow: 0 4px 25px rgba(79, 172, 254, 0.4);
+}
+.btn-share span { color: #fff; font-size: 1.1rem; font-weight: bold; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); position: relative; z-index: 2;}
+.btn-light-sweep {
+    position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-25deg); animation: flareMove 3.5s infinite linear;
+}
+@keyframes flareMove { 0% { left: -100%; } 30% { left: 200%; } 100% { left: 200%; } }

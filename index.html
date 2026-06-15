@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>周易乾坤大玄测</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 玄学星空背景 -->
+    <div class="universe-bg">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+    </div>
+
+    <!-- 主体自适应容器 -->
+    <main class="container">
+        <!-- 头部主题 -->
+        <header class="header animate-fade-in">
+            <h1 class="title">天机测算</h1>
+            <p class="subtitle">—— 探寻命运轨迹 · 开启乾坤之门 ——</p>
+        </header>
+
+        <!-- 核心动效：八卦罗盘区 -->
+       <!-- 核心动效：CS 赛博玄学八卦罗盘区 -->
+<div class="compass-viewport">
+    <!-- 独立高性能流星雨画布（只附着在罗盘周围） -->
+    <canvas id="meteorCanvas" class="meteor-layer"></canvas>
+
+    <div class="compass-wrapper">
+        <!-- 核心：真 3D 纵深乾坤法阵 -->
+        <div class="cs-compass-matrix" id="csCompass">
+
+            <!-- 1. 最外圈：乾坤万象天星轨（带时辰刻度与流光） -->
+            <div class="compass-ring ring-outer">
+                <svg viewBox="0 0 300 300" class="cs-svg">
+                    <circle cx="150" cy="150" r="145" class="svg-orbit-dash" />
+                    <!-- 动态注入天干地支/时辰流光，这里先用精密刻度代替 -->
+                    <circle cx="150" cy="150" r="135" class="svg-orbit-flow" stroke-dasharray="40 180" />
+                </svg>
+            </div>
+
+            <!-- 2. 中圈：先天八卦乾坤阵（符号与现代数字全息投影） -->
+            <div class="compass-ring ring-bagua" id="baguaRing">
+                <div class="gua-node" style="--i:0;">☰<span class="gua-lbl">乾天</span></div>
+                <div class="gua-node" style="--i:1;">☱<span class="gua-lbl">兑泽</span></div>
+                <div class="gua-node" style="--i:2;">☲<span class="gua-lbl">离火</span></div>
+                <div class="gua-node" style="--i:3;">☳<span class="gua-lbl">震雷</span></div>
+                <div class="gua-node" style="--i:4;">☴<span class="gua-lbl">巽风</span></div>
+                <div class="gua-node" style="--i:5;">☵<span class="gua-lbl">坎水</span></div>
+                <div class="gua-node" style="--i:6;">☶<span class="gua-lbl">艮山</span></div>
+                <div class="gua-node" style="--i:7;">☷<span class="gua-lbl">坤地</span></div>
+            </div>
+
+            <!-- 3. 内圈：金木水火土·五行能量逆旋阵 -->
+            <div class="compass-ring ring-wuxing" id="wuxingRing">
+                <div class="element-node elem-gold" style="--i:0;">金</div>
+                <div class="element-node elem-wood" style="--i:1;">木</div>
+                <div class="element-node elem-water" style="--i:2;">水</div>
+                <div class="element-node elem-fire" style="--i:3;">火</div>
+                <div class="element-node elem-earth" style="--i:4;">土</div>
+            </div>
+
+            <!-- 4. 核心：全息高能阴阳太极核 -->
+            <div class="compass-core">
+                <div class="taiji-cs-core">
+                    <div class="taiji-eye eye-white"></div>
+                    <div class="taiji-eye eye-black"></div>
+                </div>
+                <!-- 能量聚集外耀 -->
+                <div class="core-aura"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+        <!-- 交互与表单区 -->
+        <section class="form-card animate-slide-up">
+            <div class="input-group">
+                <label>斋主姓名</label>
+                <input type="text" id="username" placeholder="请输入您的姓名" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>生辰八字</label>
+                <input type="datetime-local" id="birthTime">
+            </div>
+
+            <!-- 能量流光提交按钮 -->
+            <button class="btn-submit" id="btnSubmit">
+                <span class="btn-text">开启天机 · 立即测算</span>
+                <div class="btn-flare"></div>
+            </button>
+        </section>
+    </main>
+
+    <!-- 测算中 全屏遮罩仪式感动效 -->
+    <div class="ritual-overlay" id="ritualOverlay">
+        <div class="ritual-content">
+            <div class="ritual-scanner"></div>
+            <p class="ritual-text" id="ritualText">正在沟通天地乾坤...</p>
+        </div>
+    </div>
+
+    <P style="text-align: center;
+    margin-bottom: 30px;
+    color: #ccc;
+    font-size: 14px;">版权所有--朱任锦</P>
+
+    <script src="sc.js"></script>
+</body>
+</html>
